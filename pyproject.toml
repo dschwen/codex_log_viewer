@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-log-viewer"
+version = "0.1.0"
+description = "Render Codex JSONL session logs as self-contained HTML reports."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Project Contributors" }]
+license = { text = "LGPL-2.0" }
+dependencies = [
+    "markdown-it-py>=3,<4",
+]
+
+[project.scripts]
+codex_log_viewer = "codex_log_viewer:main"
+
+[tool.setuptools.packages.find]
+include = ["codex_log_viewer"]
