@@ -17,34 +17,41 @@ A tiny Python tool that turns Codex JSONL session logs into a clean, self‑cont
 
 ## Getting Started
 
-1) Install dependencies
+1) Create a local environment (optional but recommended)
 
 ```bash
-pip install -r requirements.txt
+uv venv .venv && source .venv/bin/activate
 ```
 
-2) Render a log to HTML
+2) Install dependencies
 
 ```bash
-# write to a file
-python3 render_jsonl.py example.jsonl -o example.html
-
-# or to stdout
-python3 render_jsonl.py example.jsonl > example.html
+uv pip sync requirements.txt
 ```
 
-3) Batch convert all logs from ~/.codex/sessions
+3) Render a log to HTML with the packaged CLI
 
 ```bash
-# mirrors the ~/.codex/sessions tree into the current directory,
-# converts every .jsonl to .html, and writes a top-level index.html
-python3 render_jsonl.py --all
+uv run codex_log_viewer example.jsonl -o example.html
+# or stream to stdout
+uv run codex_log_viewer example.jsonl > example.html
+```
 
+4) Batch convert all logs from ~/.codex/sessions
+
+```bash
+uv run codex_log_viewer --all
 # optional: point to a different sessions dir
-python3 render_jsonl.py --all --sessions-dir /path/to/sessions
+uv run codex_log_viewer --all --sessions-dir /path/to/sessions
 ```
 
-4) Open the HTML in your browser
+Prefer a one-off run without activating a venv? Use:
+
+```bash
+uvx --from . codex_log_viewer example.jsonl -o example.html
+```
+
+5) Open the HTML in your browser
 
 ```bash
 xdg-open example.html  # Linux
